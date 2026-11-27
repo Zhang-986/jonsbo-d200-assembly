@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="乔思伯 D200 黑色机箱、装机与配件实拍。放大查看接口、风扇位和内部结构。">
+  <title>乔思伯 D200 · 装机实拍</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./" aria-label="乔思伯 D200 实拍主页"><i aria-hidden="true"></i>D200<span class="brand-divider"></span><span class="brand-sub">装机实拍</span></a>
+      <div class="bar-actions"><a class="button" href="./">查看三维装机</a> 
+        <button id="import" class="button button-accent" type="button">导入环拍</button>
+        <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/*" multiple hidden>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="heading">
+      <div>
+        <h1>乔思伯 D200<span class="title-color">黑色</span></h1>
+        <p>曲面玻璃、数显面板、接口与内部安装位，放大看实物细节。</p>
+      </div>
+      <div class="case-size"><span>机箱外形尺寸</span><strong>437 × 216 × 419 <small>mm</small></strong></div>
+    </div>
+    <div class="studio">
+      <section class="viewer" aria-label="高清照片查看器">
+        <div class="viewer-head">
+          <div id="label" class="asset-label"></div>
+          <div id="resolution" class="resolution" aria-live="polite"></div>
+        </div>
+        <div id="canvas" class="canvas" tabindex="0" aria-label="滚轮缩放，拖动查看；左右键切换照片">
+          <div id="photo" class="photo">
+            <img id="image" alt="" draggable="false" referrerpolicy="no-referrer">
+            <video id="video" muted playsinline loop hidden></video>
+          </div>
+          <div id="empty" class="empty" hidden></div>
+          <div class="photo-arrows">
+            <button id="prev" class="icon-button" type="button" title="上一张" aria-label="上一张">‹</button>
+            <button id="next" class="icon-button" type="button" title="下一张" aria-label="下一张">›</button>
+          </div>
+        </div>
+        <div class="viewer-foot">
+          <div id="caption" class="caption" aria-live="polite"></div>
+          <div class="view-actions">
+            <button id="minus" class="icon-button" type="button" title="缩小" aria-label="缩小">−</button>
+            <button id="fit" class="button zoom" type="button" title="还原大小" aria-label="还原大小">100%</button>
+            <button id="plus" class="icon-button" type="button" title="放大" aria-label="放大">+</button>
+            <button id="full" class="icon-button" type="button" title="全屏" aria-label="全屏">⛶</button>
+          </div>
+        </div>
+        <div id="points" class="points" aria-label="查看安装位置" hidden></div>
+        <div id="roll" class="roll" aria-label="实拍角度"></div>
+        <div id="orbit" class="orbit" hidden>
+          <button id="play" class="button" type="button">播放</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="环拍进度">
+          <label><input id="loop" type="checkbox"> 按一整圈循环</label>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="配件、位置与图源">
+        <h2>配件与机箱</h2>
+        <div id="parts" class="parts"></div>
+        <div id="details" class="details"></div>
+      </aside>
+    </div>
+    <section class="reference" aria-labelledby="reference-title">
+      <div>
+        <h2 id="reference-title">黑色 D200 风冷装机 · 4K 实拍参考</h2>
+        <p>同款黑色机箱的装机视频，展示完工外观和内部结构。视频采用锐龙 5 7500F、RX 9070 及不同散热器和风扇。你这份完整清单的整机环拍暂未找到。</p>
+      </div>
+      <div class="reference-links">
+        <a class="button" href="https://www.bilibili.com/video/BV13ffHBbEH4/" target="_blank" rel="noreferrer">B 站视频</a>
+        <a class="button" href="https://www.youtube.com/watch?v=quf74Fy2-Nc" target="_blank" rel="noreferrer">YouTube 原片</a>
+      </div>
+    </section>
+    <footer><span>照片保留原图颜色、比例和来源。最大清晰度由原图决定。</span><span>滚轮缩放 · 拖动查看 · 左右键切换</span></footer>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button class="icon-button close" aria-label="关闭">×</button></form>
+    <h2>查看实拍环拍</h2>
+    <p>选择一段完整绕拍一圈的视频，或按文件名排序的一组环拍照片。在查看器里左右拖动，勾选按一整圈循环即可首尾衔接。放大后，按住 Shift 拖动可平移画面。</p>
+    <p>文件在当前浏览器读取。</p>
+    <button id="choose" class="button button-accent" type="button">选择视频或照片</button>
+  </dialog>
+</body>
+</html>

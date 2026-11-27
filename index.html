@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于实拍和官方尺寸重建的乔思伯 D200 黑色 Three.js 三维装机模型。">
+  <title>乔思伯 D200 黑色 · 三维装机</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./model.css">
+  <script defer src="./model.js"></script>
+</head>
+<body class="model-page">
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./" aria-label="乔思伯 D200 三维装机"><i aria-hidden="true"></i>D200<span class="brand-divider"></span><span class="brand-sub">三维装机</span></a>
+      <div class="bar-actions"><a class="button" href="./photos.html">配件实拍与来源</a></div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="heading">
+      <div>
+        <h1>乔思伯 D200<span class="title-color">黑色</span></h1>
+        <p>i5-14600KF · 巨齿鲨 RTX 5060 · 7 颗 120 mm 机箱风扇</p>
+      </div>
+      <div class="case-size"><span>整机外形尺寸 · 深 × 宽 × 高</span><strong>437 × 216 × 419 <small>mm</small></strong></div>
+    </div>
+
+    <div class="model-grid">
+      <section id="model-viewer" class="model-viewer" aria-label="三维整机查看器">
+        <div class="model-tool">
+          <div class="model-views" role="group" aria-label="查看模式">
+            <button data-mode="assembled" aria-pressed="true">整机</button>
+            <button data-mode="interior" aria-pressed="false">拆玻璃</button>
+            <button data-mode="explode" aria-pressed="false">爆炸图</button>
+            <button data-mode="rear" aria-pressed="false">背线</button>
+            <button data-mode="flow" aria-pressed="false">风道</button>
+          </div>
+          <button id="model-fullscreen" class="icon-button" title="全屏" aria-label="全屏">⛶</button>
+        </div>
+        <div id="model-stage" class="model-stage">
+          <div id="stage-notice" class="stage-notice" aria-live="polite">正在加载三维模型…</div>
+          <div id="model-flags" class="model-flags"><span id="mode-caption">曲面钢化玻璃</span><span id="model-name" aria-live="polite"></span></div>
+          <div id="model-marker" class="model-marker" hidden></div>
+          <div id="flow-key" class="flow-key" hidden><span>底部 3 反叶进风</span><span>顶部 3 正叶 + 后部 1 正叶排风</span></div>
+          <div class="stage-bottom">
+            <div class="model-orientation" role="group" aria-label="固定视角">
+              <button data-camera="side">侧</button>
+              <button data-camera="front">前</button>
+              <button data-camera="back">后</button>
+              <button data-camera="top">顶</button>
+              <button data-camera="bottom">底</button>
+            </div>
+            <div class="model-zoom" role="group" aria-label="缩放视角">
+              <button id="model-minus" aria-label="缩小" title="缩小">−</button>
+              <button id="model-home" aria-label="重置视角" title="重置视角">重置</button>
+              <button id="model-plus" aria-label="放大" title="放大">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="model-footer">
+          <div class="model-light">
+            <label for="lights">灯效</label>
+            <select id="lights"><option value="ice">冰蓝</option><option value="color">彩色</option><option value="white">冷白</option><option value="off">关闭</option></select>
+          </div>
+          <label id="spread-wrap" class="model-spread" hidden for="spread">展开距离 <input id="spread" type="range" min="25" max="130" value="100"></label>
+          <span class="interaction-hint">拖动旋转 · 滚轮缩放 · 右键平移</span>
+        </div>
+      </section>
+
+      <aside class="model-sidebar" aria-label="配件定位与规格">
+        <h2>配件定位</h2>
+        <div id="model-parts" class="model-parts"></div>
+        <div id="model-detail" class="model-detail"></div>
+      </aside>
+    </div>
+    <section class="provenance">
+      <p>模型依据实拍外形、官方手册和尺寸重建。散热器盖板、风扇镜面、线束弯折及数显读数按参考表现。</p>
+      <a href="./photos.html">核对配件原图与手册</a>
+    </section>
+  </main>
+</body>
+</html>
