@@ -33,7 +33,7 @@
             <button data-mode="interior" aria-pressed="false">拆玻璃</button>
             <button data-mode="explode" aria-pressed="false">爆炸图</button>
             <button data-mode="rear" aria-pressed="false">背线</button>
-            <button data-mode="flow" aria-pressed="false">风道</button>
+            <button data-mode="flow" aria-pressed="false">散热</button>
           </div>
           <button id="model-fullscreen" class="icon-button" title="全屏" aria-label="全屏">⛶</button>
         </div>
@@ -41,7 +41,7 @@
           <div id="stage-notice" class="stage-notice" aria-live="polite">正在加载三维模型…</div>
           <div id="model-flags" class="model-flags"><span id="mode-caption">曲面钢化玻璃</span><span id="model-name" aria-live="polite"></span></div>
           <div id="model-marker" class="model-marker" hidden></div>
-          <div id="flow-key" class="flow-key" hidden><span>底部 3 反叶进风</span><span>顶部 3 正叶 + 后部 1 正叶排风</span></div>
+          <div id="cooling-labels" class="cooling-labels" aria-hidden="true" hidden></div>
           <div class="stage-bottom">
             <div class="model-orientation" role="group" aria-label="固定视角">
               <button data-camera="side">侧</button>
@@ -58,19 +58,39 @@
           </div>
         </div>
         <div class="model-footer">
-          <div class="model-light">
+          <div id="model-light-controls" class="model-light">
             <label for="lights">灯效</label>
             <select id="lights"><option value="ice">冰蓝</option><option value="color">彩色</option><option value="white">冷白</option><option value="off">关闭</option></select>
           </div>
           <label id="spread-wrap" class="model-spread" hidden for="spread">展开距离 <input id="spread" type="range" min="25" max="130" value="100"></label>
+          <div id="cooling-legend" class="cooling-legend" role="group" aria-label="图例" hidden></div>
           <span class="interaction-hint">拖动旋转 · 滚轮缩放 · 右键平移</span>
         </div>
       </section>
 
       <aside class="model-sidebar" aria-label="配件定位与规格">
-        <h2>配件定位</h2>
+        <h2 id="parts-heading">配件定位</h2>
         <div id="model-parts" class="model-parts"></div>
         <div id="model-detail" class="model-detail"></div>
+        <div id="cooling-panel" class="cooling-panel" hidden>
+          <h2>散热分析</h2>
+          <div class="cooling-tabs" role="group" aria-label="散热视图">
+            <button class="button" type="button" data-cooling-layer="air" aria-pressed="true">风向路径</button>
+            <button class="button" type="button" data-cooling-layer="heat" aria-pressed="false">热区分布</button>
+          </div>
+          <div id="cooling-scenario" class="cooling-scenario" hidden>
+            <label for="cooling-load">负载情景</label>
+            <select id="cooling-load"></select>
+            <p id="cooling-load-note" aria-live="polite"></p>
+          </div>
+          <div id="cooling-choices" class="cooling-choices" role="group" aria-label="定位散热区域"></div>
+          <div id="cooling-detail" class="cooling-detail" aria-live="polite"></div>
+          <details id="cooling-sources" class="cooling-sources">
+            <summary>规格来源与读图说明</summary>
+            <p>路径根据风扇安装方向与散热器结构描绘。热区按选定负载说明相对发热位置，缺少实测温度和流体仿真数据。</p>
+            <div id="cooling-links"></div>
+          </details>
+        </div>
       </aside>
     </div>
     <section class="provenance">
